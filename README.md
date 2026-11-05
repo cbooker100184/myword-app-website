@@ -6,6 +6,7 @@ Static site for **https://myword-app.com/**.
 | --- | --- |
 | `/` | `index.html` |
 | `/privacy` | `privacy/index.html` |
+| `/terms` | `terms/index.html` |
 | `/delete-account` | `delete-account/index.html` |
 
 This folder is separate from the Expo app build. It does not contain API keys or `.env` values.
@@ -25,6 +26,7 @@ Open:
 
 - http://127.0.0.1:5500/
 - http://127.0.0.1:5500/privacy/
+- http://127.0.0.1:5500/terms/
 - http://127.0.0.1:5500/delete-account/
 
 These pages are plain HTML. No sign-in is required.
