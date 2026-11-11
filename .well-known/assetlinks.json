@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.myword.mobile",
+      "sha256_cert_fingerprints": [
+        "79:62:7F:FA:85:C2:FC:93:D9:63:39:3A:78:0A:CD:30:F8:33:75:66:21:E6:0F:7A:2B:B0:FC:8C:F7:B8:0E:DD"
+      ]
+    }
+  }
+]
+

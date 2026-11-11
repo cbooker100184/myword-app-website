@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Word</title>
+  <script>
+    (function () {
+      var path = location.pathname || '';
+      var invite = path.match(/^\/invite\/([^\/?#]+)\/?$/);
+      if (invite) {
+        var token = invite[1];
+        var q = new URLSearchParams(location.search);
+        q.set('t', token);
+        location.replace('/invite/?' + q.toString() + location.hash);
+        return;
+      }
+      var challenge = path.match(/^\/c\/([^\/?#]+)\/?$/);
+      if (challenge) {
+        // Shared challenge links stay app-handled; send people to home with a note via invite reopen later.
+        location.replace('/?c=' + encodeURIComponent(challenge[1]) + location.hash);
+        return;
+      }
+    })();
+  </script>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="40" height="40" alt="">
+      My Word
+    </a>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Page not found</h1>
+      <p class="lede">That address is not on myword-app.com.</p>
+      <a class="button button-primary" href="/">Back to My Word</a>
+    </section>
+  </main>
+</body>
+</html>
+

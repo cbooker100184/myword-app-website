@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "4V3LL5Q466.app.myword.mobile",
+        "paths": ["/invite/*", "/c/*"]
+      }
+    ]
+  }
+}
+

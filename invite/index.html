@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Word invitation</title>
+  <meta name="description" content="Open your My Word Challenge invitation on Android or iPhone.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="40" height="40" alt="">
+      My Word
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero invite-hero" aria-labelledby="invite-heading">
+      <div class="hero-brand">
+        <img src="/assets/logo.png" width="72" height="72" alt="My Word logo">
+        <span>My Word</span>
+      </div>
+      <h1 id="invite-heading">You have a Challenge invitation</h1>
+      <p class="lede" id="invite-status">
+        This link opens the invitation in the My Word app when it is installed.
+        If the app is not installed yet, keep this page — your invitation code stays with you.
+      </p>
+
+      <div class="invite-panel" id="invite-panel" hidden>
+        <p class="invite-label">Invitation code</p>
+        <p class="invite-code" id="invite-code" aria-live="polite"></p>
+        <p class="note">
+          This code is the same secure token from your link. It does not include your email or name.
+          After you install My Word, reopen this link or enter the code when you sign in.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="button button-ghost" id="copy-code">Copy code</button>
+          <a class="button button-primary" id="open-app" href="#">Open in My Word</a>
+        </div>
+        <p class="note" id="copy-feedback" hidden>Copied.</p>
+      </div>
+
+      <div class="invite-panel" id="missing-token">
+        <p class="lede">This invitation link is missing its secure token.</p>
+        <a class="button button-ghost" href="/">Back to My Word</a>
+      </div>
+
+      <div class="cta-row" id="platform-cta" hidden></div>
+      <p class="note" id="desktop-note" hidden>
+        My Word invitations are for the mobile app. Open this same link on your Android phone,
+        or copy the invitation code. iPhone support is coming soon — keep the link or code until then.
+      </p>
+      <p class="note" id="resolve-note" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/delete-account/">Delete your account</a>
+    </nav>
+    <p>© MY WORD APP LTD · Company number 17476778 · United Kingdom</p>
+  </footer>
+
+  <script src="/config.public.js"></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'myword.pendingInviteToken';
+      var params = new URLSearchParams(window.location.search);
+      var fromQuery = params.get('t') || params.get('token');
+      var pathParts = window.location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+      var fromPath = pathParts[0] === 'invite' && pathParts[1] ? pathParts[1] : null;
+      var token = (fromQuery || fromPath || '').trim();
+
+      var missing = document.getElementById('missing-token');
+      var panel = document.getElementById('invite-panel');
+      var codeEl = document.getElementById('invite-code');
+      var openApp = document.getElementById('open-app');
+      var copyBtn = document.getElementById('copy-code');
+      var copyFeedback = document.getElementById('copy-feedback');
+      var platformCta = document.getElementById('platform-cta');
+      var desktopNote = document.getElementById('desktop-note');
+      var resolveNote = document.getElementById('resolve-note');
+      var statusEl = document.getElementById('invite-status');
+      var cfg = window.MYWORD_PUBLIC || {};
+
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(token)) {
+        missing.hidden = false;
+        panel.hidden = true;
+        return;
+      }
+
+      missing.hidden = true;
+      panel.hidden = false;
+      codeEl.textContent = token;
+      try {
+        localStorage.setItem(STORAGE_KEY, token);
+      } catch (e) {}
+
+      var appHref = 'myword://invite/' + encodeURIComponent(token);
+      openApp.href = appHref;
+
+      function ua() {
+        return navigator.userAgent || '';
+      }
+      function isAndroid() {
+        return /Android/i.test(ua());
+      }
+      function isAppleMobile() {
+        return /iPhone|iPad|iPod/i.test(ua());
+      }
+      function isDesktop() {
+        return !isAndroid() && !isAppleMobile();
+      }
+
+      function addStoreButton(label, href) {
+        var a = document.createElement('a');
+        a.className = 'button button-primary';
+        a.href = href;
+        a.rel = 'noopener noreferrer';
+        a.textContent = label;
+        platformCta.appendChild(a);
+      }
+
+      platformCta.hidden = false;
+      if (isAndroid()) {
+        var playUrl = cfg.googlePlayUrl || 'https://play.google.com/apps/testing/app.myword.mobile';
+        addStoreButton('Get My Word on Google Play', playUrl);
+        var androidHint = document.createElement('p');
+        androidHint.className = 'note';
+        androidHint.textContent =
+          'My Word is in Google Play closed testing. Join the test, install the app, then reopen this same link or enter the invitation code when you sign in.';
+        platformCta.appendChild(androidHint);
+      } else if (isAppleMobile()) {
+        // Product decision 7 Nov 2026: iPhone is not on the App Store yet.
+        // Do not invent or show App Store / TestFlight links.
+        var iosHeading = document.createElement('p');
+        iosHeading.className = 'lede';
+        iosHeading.textContent = 'Coming soon on iPhone';
+        platformCta.appendChild(iosHeading);
+        var iosNote = document.createElement('p');
+        iosNote.className = 'note';
+        iosNote.textContent =
+          'Keep this invitation link or copy the invitation code. When My Word is available on iPhone, reopen this same link or enter the code after you sign in.';
+        platformCta.appendChild(iosNote);
+      } else {
+        desktopNote.hidden = false;
+        var desktopQrHint = document.createElement('p');
+        desktopQrHint.className = 'note';
+        desktopQrHint.textContent =
+          'On Android, open this same link on your phone for Google Play closed testing. On iPhone, My Word is coming soon — copy the invitation code and keep this page.';
+        platformCta.appendChild(desktopQrHint);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(token).then(function () {
+            copyFeedback.hidden = false;
+          }).catch(function () {
+            copyFeedback.hidden = false;
+            copyFeedback.textContent = 'Select and copy the code above.';
+          });
+        } else {
+          copyFeedback.hidden = false;
+          copyFeedback.textContent = 'Select and copy the code above.';
+        }
+      });
+
+      // Best-effort custom-scheme open without redirect loops.
+      if (!isDesktop()) {
+        window.setTimeout(function () {
+          var iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.src = appHref;
+          document.body.appendChild(iframe);
+          window.setTimeout(function () {
+            try { document.body.removeChild(iframe); } catch (e) {}
+          }, 1500);
+        }, 400);
+      }
+
+      function showResolve(message) {
+        resolveNote.hidden = false;
+        resolveNote.textContent = message;
+      }
+
+      function resolveViaSupabase() {
+        if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+        var url = String(cfg.supabaseUrl).replace(/\/$/, '') + '/rest/v1/rpc/get_invite_by_token';
+        fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: cfg.supabaseAnonKey,
+            Authorization: 'Bearer ' + cfg.supabaseAnonKey
+          },
+          body: JSON.stringify({ p_token: token })
+        })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (!data) {
+              showResolve('This invitation could not be found. It may be invalid or already removed.');
+              statusEl.textContent = 'Invitation not found.';
+              return;
+            }
+            var status = data.status;
+            if (status === 'expired' || status === 'disabled') {
+              showResolve('This invitation is no longer available.');
+              statusEl.textContent = 'This invitation has expired or been disabled.';
+              return;
+            }
+            if (status === 'declined') {
+              showResolve('This invitation was declined.');
+              return;
+            }
+            if (status === 'accepted') {
+              showResolve('This invitation was already accepted. Open My Word to continue.');
+              return;
+            }
+            var type = data.invite_type;
+            var label =
+              type === 'follow_challenge'
+                ? 'Someone invited you to follow their Challenge.'
+                : type === 'join_challenge'
+                  ? 'Someone invited you to a Joint Challenge.'
+                  : 'Someone challenged you on My Word.';
+            statusEl.textContent = label + ' Open the app to continue — details stay limited until you are signed in.';
+          })
+          .catch(function () {
+            // Landing must work without network resolution.
+          });
+      }
+
+      resolveViaSupabase();
+    })();
+  </script>
+</body>
+</html>
+

@@ -8,10 +8,15 @@ Static site for **https://myword-app.com/**.
 | `/privacy` | `privacy/index.html` |
 | `/terms` | `terms/index.html` |
 | `/delete-account` | `delete-account/index.html` |
+| `/invite/[token]` | `invite/index.html` via the `404.html` path fallback |
+| `/.well-known/assetlinks.json` | Android App Links association for `app.myword.mobile` |
+| `/.well-known/apple-app-site-association` | Future iOS Universal Links association |
 
 This folder is separate from the Expo app build. It does not contain API keys or `.env` values.
 
-**Status:** Files are ready locally. Nothing has been published and DNS has not been changed.
+**Status:** Published from `main` through GitHub Pages. The invitation route uses a custom
+404 fallback because GitHub Pages is static and does not natively support dynamic path
+segments. Android App Links use the Google Play App Signing certificate association.
 
 ## Preview locally
 
@@ -28,25 +33,24 @@ Open:
 - http://127.0.0.1:5500/privacy/
 - http://127.0.0.1:5500/terms/
 - http://127.0.0.1:5500/delete-account/
+- http://127.0.0.1:5500/invite/?t=demoinvite01token
 
 These pages are plain HTML. No sign-in is required.
 
-## GitHub Pages setup (do this when you approve publish)
+## Existing GitHub Pages setup
 
-1. Create a GitHub repository for this site (recommended: a dedicated repo such as `myword-app-website`, or publish only the `website/` folder from a `gh-pages` branch / Actions workflow). Do **not** upload `.env` or app secrets.
-2. Put the contents of this `website/` folder at the root of the publishing branch (so `CNAME`, `index.html`, `privacy/`, `delete-account/`, `styles.css`, and `assets/` are at the site root).
-3. In the repo: **Settings → Pages**.
-4. Set the source to the branch that contains these files (usually `main` or `gh-pages`, `/ (root)`).
-5. Under **Custom domain**, enter `myword-app.com` and save. GitHub should keep or recreate the `CNAME` file (already included here with `myword-app.com`).
-6. After DNS works, tick **Enforce HTTPS**. It can take up to 24 hours for the certificate option to appear.
+1. Repository: `cbooker100184/myword-app-website`.
+2. Pages source: `main`, `/ (root)`.
+3. Custom domain: `myword-app.com` (recorded in `CNAME`).
+4. Do **not** upload `.env`, app secrets or private invitation data.
 
 Recommended custom domain in GitHub Pages settings: `myword-app.com` (apex). With the DNS below, `www.myword-app.com` will redirect to the apex (or the reverse, depending which you set as the primary custom domain).
 
-## DNS at 123-reg (do not apply until you approve)
+## DNS at 123-reg
 
 Values below match [GitHub’s current Pages custom domain docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (A / AAAA for apex; CNAME for `www`).
 
-Replace `YOUR-GITHUB-USERNAME` with the GitHub user or organisation that owns the Pages site (for a user site that is often `YOUR-GITHUB-USERNAME.github.io`; for an org site, `YOUR-ORG.github.io`). Point the `www` CNAME at that host **without** a repository name suffix.
+The live `www` CNAME target is `cbooker100184.github.io` without a repository-name suffix.
 
 ### Apex `myword-app.com`
 
@@ -65,7 +69,7 @@ Replace `YOUR-GITHUB-USERNAME` with the GitHub user or organisation that owns th
 
 | Type | Host / name | Value |
 | --- | --- | --- |
-| CNAME | `www` | `YOUR-GITHUB-USERNAME.github.io` |
+| CNAME | `www` | `cbooker100184.github.io` |
 
 Remove conflicting default A/CNAME records 123-reg may have created for `@` or `www`. Do not use a wildcard `*.myword-app.com` record.
 
