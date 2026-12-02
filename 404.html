@@ -21,6 +21,12 @@
         location.replace('/?c=' + encodeURIComponent(challenge[1]) + location.hash);
         return;
       }
+      // Password recovery callbacks must never be rewritten into invitation routes.
+      var reset = path.match(/^\/auth\/reset\/?$/);
+      if (reset) {
+        location.replace('/auth/reset/' + location.search + location.hash);
+        return;
+      }
     })();
   </script>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -42,4 +48,3 @@
   </main>
 </body>
 </html>
-

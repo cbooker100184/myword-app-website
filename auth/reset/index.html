@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reset your My Word password</title>
+  <meta name="description" content="Securely choose a new My Word password.">
+  <meta name="robots" content="noindex">
+  <script>
+    // Capture then scrub sensitive URL material before any third-party asset loads.
+    window.__MW_RESET_CAPTURE = (function () {
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      try {
+        if (search || hash) {
+          history.replaceState(null, '', window.location.pathname);
+        }
+      } catch (e) {}
+      return { search: search, hash: hash };
+    })();
+  </script>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="40" height="40" alt="">
+      My Word
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero invite-hero" aria-labelledby="reset-heading">
+      <div class="hero-brand">
+        <img src="/assets/logo.png" width="72" height="72" alt="My Word logo">
+        <span>My Word</span>
+      </div>
+      <h1 id="reset-heading">Reset your password</h1>
+      <p class="lede" id="status">
+        Opening a secure reset session. This page is only for password reset links —
+        invitation links use a different path.
+      </p>
+
+      <div class="invite-panel" id="form-panel" hidden>
+        <label class="invite-label" for="password">New password</label>
+        <input id="password" type="password" autocomplete="new-password" minlength="6" class="invite-code" style="letter-spacing:normal;font-size:1rem;padding:0.75rem;width:100%;box-sizing:border-box;">
+        <label class="invite-label" for="confirm">Confirm password</label>
+        <input id="confirm" type="password" autocomplete="new-password" minlength="6" class="invite-code" style="letter-spacing:normal;font-size:1rem;padding:0.75rem;width:100%;box-sizing:border-box;">
+        <p class="note" id="form-error" hidden></p>
+        <div class="cta-row">
+          <button type="button" class="button button-primary" id="save">Update password</button>
+          <a class="button button-ghost" id="open-app" href="myword://auth/reset">Open in My Word</a>
+        </div>
+      </div>
+
+      <div class="invite-panel" id="done-panel" hidden>
+        <p class="lede">Your password was updated. You can sign in with the new password in the app.</p>
+        <a class="button button-primary" href="/">Back to My Word</a>
+      </div>
+
+      <div class="invite-panel" id="error-panel" hidden>
+        <p class="lede" id="error-text">This reset link is invalid or has expired. Request a new one from the app.</p>
+        <a class="button button-ghost" href="/">Back to My Word</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/delete-account/">Delete your account</a>
+    </nav>
+    <p>© MY WORD APP LTD · Company number 17476778 · United Kingdom</p>
+  </footer>
+
+  <script src="/config.public.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script>
+    (function () {
+      // Intentionally never write access/refresh tokens to localStorage, logs, or the DOM.
+      var statusEl = document.getElementById('status');
+      var formPanel = document.getElementById('form-panel');
+      var donePanel = document.getElementById('done-panel');
+      var errorPanel = document.getElementById('error-panel');
+      var errorText = document.getElementById('error-text');
+      var formError = document.getElementById('form-error');
+      var openApp = document.getElementById('open-app');
+      var cfg = window.MYWORD_PUBLIC || {};
+      var capture = window.__MW_RESET_CAPTURE || { search: '', hash: '' };
+
+      function showError(message) {
+        statusEl.hidden = true;
+        formPanel.hidden = true;
+        donePanel.hidden = true;
+        errorPanel.hidden = false;
+        errorText.textContent = message;
+      }
+
+      function readParam(key) {
+        try {
+          var q = new URLSearchParams(capture.search || '');
+          if (q.get(key)) return q.get(key);
+          var hash = (capture.hash || '').replace(/^#/, '');
+          if (!hash) return null;
+          return new URLSearchParams(hash).get(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      var type = (readParam('type') || '').toLowerCase();
+      var err = readParam('error') || readParam('error_code') || readParam('error_description');
+      var code = readParam('code');
+      var accessToken = readParam('access_token');
+      var refreshToken = readParam('refresh_token');
+
+      // Preserve query/hash only in the custom-scheme hand-off; do not echo secrets into visible text.
+      openApp.href = 'myword://auth/reset' + (capture.search || '') + (capture.hash || '');
+
+      if (err) {
+        showError('This reset link is invalid or has expired. Request a new one from the app.');
+        return;
+      }
+
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+        // Without public anon config, native hand-off remains available.
+        statusEl.textContent =
+          'Open this reset link in the My Word app to choose a new password. If the app does not open, install My Word and request a new reset email.';
+        formPanel.hidden = true;
+        return;
+      }
+
+      var client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false,
+        },
+      });
+
+      function readyForPassword() {
+        statusEl.textContent = 'Choose a new password for your My Word account.';
+        formPanel.hidden = false;
+      }
+
+      function boot() {
+        if (code) {
+          return client.auth.exchangeCodeForSession(code).then(function (result) {
+            if (result.error) throw result.error;
+            readyForPassword();
+          });
+        }
+        if (accessToken && refreshToken && (type === 'recovery' || !type)) {
+          return client.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          }).then(function (result) {
+            if (result.error) throw result.error;
+            readyForPassword();
+          });
+        }
+        showError('This reset link is invalid or has expired. Request a new one from the app.');
+      }
+
+      boot().catch(function () {
+        showError('This reset link is invalid or has expired. Request a new one from the app.');
+      });
+
+      document.getElementById('save').addEventListener('click', function () {
+        var password = document.getElementById('password').value;
+        var confirm = document.getElementById('confirm').value;
+        formError.hidden = true;
+        if (!password || password.length < 6) {
+          formError.hidden = false;
+          formError.textContent = 'Password must be at least 6 characters.';
+          return;
+        }
+        if (password !== confirm) {
+          formError.hidden = false;
+          formError.textContent = 'Passwords do not match.';
+          return;
+        }
+        client.auth.updateUser({ password: password }).then(function (result) {
+          if (result.error) {
+            formError.hidden = false;
+            formError.textContent = 'Could not update password. Request a new reset link.';
+            return;
+          }
+          formPanel.hidden = true;
+          donePanel.hidden = false;
+          statusEl.hidden = true;
+          try { client.auth.signOut(); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
