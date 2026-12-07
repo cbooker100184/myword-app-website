@@ -21,290 +21,201 @@
       <a href="/">Home</a>
       <a href="/privacy/" aria-current="page">Privacy</a>
       <a href="/terms/">Terms</a>
+      <a href="/company-information/">Company</a>
+      <a href="/support/">Support</a>
       <a href="/delete-account/">Delete account</a>
     </nav>
   </header>
 
   <main class="policy">
-    <p class="draft-banner">
-      <strong>Draft for publication.</strong>
-      This page describes the My Word product as implemented in the app.
-      Items marked <span class="needs-confirm">needs confirmation</span> are not yet decided or verified and must be confirmed before you treat this policy as final.
-    </p>
-
     <h1 class="page-title">Privacy Policy</h1>
     <p class="meta">
-      Operator: MY WORD APP LTD · Company number 17476778 · United Kingdom<br>
-      Privacy contact: <a href="mailto:info@myword-app.com">info@myword-app.com</a><br>
-      Website: myword-app.com<br>
-      Effective date: <span class="needs-confirm">not yet adopted</span>
+      Controller: MY WORD APP LTD (company number 17476778)<br>
+      Contact: info@myword-app.com<br>
+      Version: myword_privacy_v1<br>
+      Effective date: 10 December 2026
     </p>
 
-    <h2>1. Who is responsible</h2>
-    <p>
-      The controller of personal data for My Word is <strong>MY WORD APP LTD</strong>,
-      a company registered in the United Kingdom, company number <strong>17476778</strong>.
-    </p>
-    <p>
-      Registered office: <span class="needs-confirm">required before publication — do not invent this address</span>.
-    </p>
-    <p>
-      Privacy enquiries: <a href="mailto:info@myword-app.com">info@myword-app.com</a>.
-      That email is the everyday contact. It is not a substitute for a registered office on company communications that require one.
-    </p>
-    <p>
-      If you are in the United Kingdom, you can complain to the Information Commissioner’s Office (ICO).
-      Whether MY WORD APP LTD has paid the data protection fee, and any ICO registration number:
-      <span class="needs-confirm">needs confirmation</span>.
-    </p>
+    <h2>1. Who we are</h2>
+
+    <p>This Privacy Policy explains how MY WORD APP LTD uses personal data in My Word.</p>
+
+    <p>Questions about privacy, deletion, complaints, or your rights can be sent to info@myword-app.com. Company particulars that must appear on the website are set out on the separate <a href="/company-information/">Company Information</a> page.</p>
 
     <h2>2. What My Word does</h2>
-    <p>
-      My Word is a goal and accountability app. You create Challenges, track Wins and Slip-ups,
-      and optionally involve other people. A Pledge is optional, private, and not a debt.
-      “Support My Word” is a separate optional contribution.
-    </p>
-    <p>
-      My Word does not provide medical, nutritional, psychological, or financial advice.
-      It does not read Apple Health, Google Fit, contacts, or location.
-    </p>
 
-    <h2>3. Information My Word uses</h2>
+    <p>My Word lets people create Challenges, record progress, invite others into limited social flows, choose a private optional Pledge, and make an optional Support My Word contribution.</p>
+
+    <p>My Word is not a general public social network. It does not provide medical, nutritional, psychological, legal, or financial advice.</p>
+
+    <h2>3. The personal data we use</h2>
 
     <h3>3.1 Account and authentication</h3>
-    <p>
-      Sign-up asks for a display name, email address, and password (at least 6 characters).
-      Authentication is handled by Supabase Auth. The app stores the display name in your account metadata and in a profile.
-      Sign-in uses email and password. Password reset and email change are available in the account settings.
-      Apple sign-in and Google sign-in are not implemented.
-      The app does not ask for your age or date of birth.
-    </p>
 
-    <h3>3.2 Profile and photos</h3>
-    <p>
-      Profiles store a display name (unique without regard to capital letters).
-      A deleted display name is reserved so it cannot be reused.
-      On web, a profile photo can be stored as image data on your profile.
-      On the current iOS and Android build, photo picking is not available.
-      People who can see your profile in the product may see that photo.
-    </p>
+    <p>We use display name, email address, password authentication handled by Supabase Auth, account verification or recovery status, and account-level metadata needed to operate the service.</p>
 
-    <h3>3.3 Challenges, Wins, Slip-ups, and history</h3>
-    <p>
-      A Challenge can include the title, the words you typed, dates, repeat pattern,
-      required Wins, Slip-up allowance, outcome, and status.
-      Check-ins record Wins and Slip-ups and can include a note.
-      Progress is self-reported.
-    </p>
+    <p>Password reset and related account email flows use Supabase Auth and, where configured, Resend-backed mail delivery.</p>
 
-    <h3>3.4 Friends, invitations, and Joint Challenges</h3>
-    <p>
-      My Word does not offer a public directory of all users.
-      Invitation links use tokens. People you invite, or who join a Joint Challenge with you,
-      can see Challenge progress according to the product rules.
-      Pledge amounts are not shared with followers.
-      Share actions use the device share sheet and can include the Challenge title and a link, not the Pledge.
-    </p>
+    <h3>3.2 Age band</h3>
 
-    <h3>3.5 Pledges, settlements, and Support My Word</h3>
-    <p>
-      A Pledge is optional. No card payment is taken when a Challenge is created.
-      If a Challenge is unsuccessful, you may be invited to honour an amount, choose a lower amount, or settle at £0.
-      Card payments are processed by <strong>Stripe</strong>. My Word stores amounts, statuses, and Stripe identifiers
-      (such as PaymentIntent ids). Card numbers and CVCs are entered in Stripe’s fields and are not stored as card numbers in My Word’s own tables.
-      Currency for these flows is GBP.
-    </p>
-    <p>
-      Whether a stored Stripe webhook payload contains card brand, last four digits, billing details, or email:
-      <span class="needs-confirm">needs inspection of a redacted payload before claiming a specific shape</span>.
-    </p>
-    <p>
-      Stripe’s own systems hold the payment method. Those records are not deleted by My Word’s account-deletion function.
-    </p>
+    <p>We store a private age band of 16–17 or 18+ for supported sign-up, account, and payment-eligibility flows. We use it to refuse under-16 sign-up, decide whether positive card payments are available, and apply age-related safety rules.</p>
 
-    <h3>3.6 Analytics and Secret Sauce</h3>
-    <p>
-      Product analytics can store event names, properties, platform, app version, and sometimes Challenge ids.
-      Some analytics rows keep a record after account deletion with the user id cleared.
-      The “Secret Sauce” setup step stores a variant and related Challenge-shape fields linked to your account;
-      those rows are removed when the profile is deleted (cascade).
-      There is no advertising SDK and no crash-reporting SDK such as Sentry or Firebase Crashlytics in the app package.
-    </p>
+    <p>The age band is not public profile information. We do not normally collect a date of birth or government identity document as part of standard sign-up.</p>
 
-    <h3>3.7 Device storage, notifications, and feedback</h3>
-    <p>
-      Auth sessions are persisted on the device. Notification preferences can be stored.
-      Local reminders may be scheduled on iOS and Android after permission is granted.
-      Feedback can include text, platform, app version, and an optional screenshot stored in private cloud storage under your user id.
-    </p>
+    <p>Some existing accounts may remain in an unknown state until the user supplies or confirms an age band. Unknown age is treated as not cleared for positive card payments.</p>
 
-    <h3>3.8 Reports and blocks</h3>
-    <p>
-      Where enabled in the product, you can report content and block another person.
-      Reports are read by MY WORD APP LTD at info@myword-app.com.
-      The target is an initial response within 3 business days. That is a first reply, not a promise of resolution in that time.
-    </p>
+    <p>If an age band is corrected from 18+ to 16–17, we can create an internal age-band event history and a payment-cleanup record so open reusable payment attempts can be cancelled where possible.</p>
 
-    <h2>4. Why this information is used</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Purpose</th>
-          <th>Examples</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Provide the service</td>
-          <td>Account, Challenges, progress, invitations, Joint Challenges, local reminders</td>
-        </tr>
-        <tr>
-          <td>Optional payments</td>
-          <td>Pledge settlement and Support contributions through Stripe</td>
-        </tr>
-        <tr>
-          <td>Financial records</td>
-          <td>Amounts, statuses, Stripe identifiers; anonymised archive rows where the schema copies them</td>
-        </tr>
-        <tr>
-          <td>Product analytics</td>
-          <td>Secret Sauce, funnels, usage events</td>
-        </tr>
-        <tr>
-          <td>Support and safety</td>
-          <td>Feedback, reports, blocks</td>
-        </tr>
-        <tr>
-          <td>Security</td>
-          <td>Auth sessions, access controls, webhook signature checks</td>
-        </tr>
-        <tr>
-          <td>Display-name integrity</td>
-          <td>Reservation of a name after deletion</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>
-      Lawful basis for each purpose under UK GDPR:
-      <span class="needs-confirm">needs legal confirmation — this page does not assign contract, legitimate interests, or consent</span>.
-    </p>
+    <h3>3.3 Profile data</h3>
 
-    <h2>5. Who receives information</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Recipient</th>
-          <th>Role</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Supabase</td>
-          <td>Database, authentication, file storage, Edge Functions</td>
-        </tr>
-        <tr>
-          <td>Stripe</td>
-          <td>Card payment processing for Pledges and Support</td>
-        </tr>
-        <tr>
-          <td>Apple / Google</td>
-          <td>App store distribution and operating-system services (for example notification permission)</td>
-        </tr>
-        <tr>
-          <td>People you invite or join with</td>
-          <td>Challenge progress you have given them access to; not your Pledge amount</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>
-      My Word does not sell personal data. No advertising or data-broker SDK is installed in the inspected app package.
-      Processor contracts and a full subprocessor list: <span class="needs-confirm">needs confirmation</span>.
-    </p>
+    <p>We use display name, profile photo where uploaded, visibility defaults, and other profile settings available in the product.</p>
+
+    <h3>3.4 Challenge and progress data</h3>
+
+    <p>We use Challenge titles and descriptions, schedule and outcome settings, Wins, Slip-ups, notes and history, feedback or completion notes, and related audit or event records.</p>
+
+    <p>This information is self-reported. It may be visible to other people only where the product gives them access to that Challenge or Joint Challenge.</p>
+
+    <p>Users may choose ordinary free-text Challenge goals, including health-related goals. My Word does not require sensitive details. You should avoid including more sensitive information, or other people’s information, than needed for your Challenge.</p>
+
+    <p>Ordinary free text is parsed, stored, and displayed or shared according to the Challenge and social settings you choose. We do not reuse it to build special-category profiles, for targeted advertising, for marketing, or for unrelated analytics.</p>
+
+    <p>Filtering or review may be used as a safety safeguard. It is not guaranteed to detect every sensitive detail.</p>
+
+    <h3>3.5 Invitations, followers, and Joint Challenges</h3>
+
+    <p>We use invitation tokens and statuses, sender and recipient account links, follower relationships, Joint Challenge participation and status, and block and report relationships that affect social access.</p>
+
+    <p>We do not offer a public directory of all users. Access is relationship-based and limited by product rules.</p>
+
+    <h3>3.6 Pledges, settlements, and Support My Word contributions</h3>
+
+    <p>We use Pledge amounts and statuses, settlement amounts and statuses (including GBP0), Support contribution amounts and statuses, Stripe PaymentIntent identifiers, charge identifiers, webhook event identifiers, limited metadata needed to match a payment to a user or contribution, and related archive records created by the current schema.</p>
+
+    <p>Card numbers and CVCs are entered into Stripe’s payment interface. Our own database tables do not store full card numbers or CVCs as card data fields. Stripe may hold additional payment-provider records that we do not directly control.</p>
+
+    <h3>3.7 Safety, moderation, and complaints</h3>
+
+    <p>We use reports about users, invitations, or Challenges; optional report notes; private evidence snapshots; block relationships; moderation audit records; and privacy-minimised moderation outbox and operational alert metadata.</p>
+
+    <p>Moderation alerting is designed to avoid sending full report text, identity details, invitation URLs, or similar sensitive content by email. Automatic report-outbox processing runs roughly every minute, and a separate count-only operational monitor runs roughly hourly. Those operational alerts are designed to contain counts, timestamps, environment labels, and status only.</p>
+
+    <p>Safety reports and related moderation records may contain sensitive allegations. Access to that material is restricted. We handle it only where UK data-protection law allows the specific safety purpose, and we do not treat “needed for safety” as a free-standing permission to process every category of sensitive data.</p>
+
+    <h3>3.8 Analytics, attribution, and diagnostics</h3>
+
+    <p>We use analytics event names, properties, platform, and app version; Secret Sauce experiment or setup records; acquisition attribution and invitation-open events; parser-attempt records; meaningful activity events; and local or remote diagnostic records needed to operate and improve the service.</p>
+
+    <p>For users who are 16–17 or whose age band is unknown, we redact certain free-text analytics fields before remote insert and replace parser raw input with a redacted marker.</p>
+
+    <p>My Word does not include a consumer advertising SDK, and there is no App Tracking Transparency prompt in the current product.</p>
+
+    <h3>3.9 Device and local storage data</h3>
+
+    <p>We use authenticated session tokens stored through the current app storage path, local app state and cached content, notification preferences, reminder scheduling state, and an app-generated anonymous session identifier used for attribution flows.</p>
+
+    <h3>3.10 Feedback and support data</h3>
+
+    <p>We use messages sent to support, in-app feedback text, optional screenshots, route, platform, and app-version context, and limited browser or device information where the feedback flow collects it.</p>
+
+    <h2>4. Why we use personal data and our lawful bases</h2>
+
+    <p>Under UK GDPR we rely on the following lawful bases for the purposes below.</p>
+
+    <div class="table-wrap" role="region" aria-label="Data table" tabindex="0"><table><thead><tr><th>Purpose</th><th>Lawful basis</th></tr></thead><tbody><tr><td>Create and maintain accounts; authenticate you; reset passwords; provide Challenges, progress tracking, invitations, and Joint Challenges you request</td><td>Contract (Article 6(1)(b))</td></tr><tr><td>Store and apply your age band for eligibility, payment gating, and age-related product rules that are part of the service model</td><td>Contract (Article 6(1)(b))</td></tr><tr><td>Process optional Pledge or Support payments you choose to make through Stripe</td><td>Contract (Article 6(1)(b))</td></tr><tr><td>Respond to support, feedback, deletion, and rights requests you make</td><td>Contract (Article 6(1)(b)); Legal obligation (Article 6(1)(c)) where we must respond under data-protection law</td></tr><tr><td>Keep the service safe; handle reports and blocks; prevent abuse; operate moderation audit and privacy-minimised alerts</td><td>Legitimate interests (Article 6(1)(f))</td></tr><tr><td>Protect security and investigate fraud or payment misuse</td><td>Legitimate interests (Article 6(1)(f))</td></tr><tr><td>Keep minimised payment archive and reconciliation records needed for disputes, fraud prevention, and record-keeping</td><td>Legitimate interests (Article 6(1)(f)); Legal obligation (Article 6(1)(c)) only where a specific legal duty applies to a record</td></tr><tr><td>First-party product analytics, attribution, and diagnostics to improve reliability and the service</td><td>Legitimate interests (Article 6(1)(f)), with device-storage rules also subject to PECR</td></tr></tbody></table></div>
+
+    <p>We do not use consent as the everyday basis for core service features. If PECR requires consent for a particular non-exempt device storage technology, we will ask for that consent or stop that storage.</p>
+
+    <p>Ordinary Challenge creation remains free-text and unrestricted, including health-related goals. My Word does not require sensitive details for ordinary use. You should avoid including more sensitive information, or other people’s information, than needed. Free text is processed as described in §3.4. Filtering or review is a safety safeguard only and is not guaranteed to detect everything.</p>
+
+    <h2>5. Who personal data may be shared with</h2>
+
+    <p>We may share personal data with:</p>
+
+    <ul>
+<li>Supabase, for authentication, database hosting, storage, and Edge Function infrastructure;</li>
+<li>Stripe, for payment processing;</li>
+<li>Resend, where configured for authentication email delivery or moderation-related email delivery;</li>
+<li>Apple and Google, to the extent involved in app distribution and operating-system services;</li>
+<li>people you intentionally invite or join with, to the extent the product shows them relevant Challenge or Joint Challenge information; and</li>
+<li>advisers, authorities, courts, payment providers, or fraud-prevention recipients where disclosure is reasonably necessary and lawful.</li>
+</ul>
+
+    <p>We do not sell personal data. My Word does not include a consumer advertising SDK.</p>
 
     <h2>6. International transfers</h2>
-    <p>
-      Production database hosting has been recorded as Central EU for the production Supabase project.
-      Stripe, Apple, Google, backups, logs, and transfer safeguards (for example adequacy decisions or standard contractual clauses):
-      <span class="needs-confirm">needs confirmation</span>.
-    </p>
+
+    <p>Our service providers may process personal data outside the United Kingdom, including for hosting, support, payment, email, or related subprocessors.</p>
+
+    <p>The safeguards used depend on the provider and the circumstances. Where UK law requires a transfer safeguard, this may include standard contractual clauses, a UK international data transfer addendum, or another lawful mechanism recognised under UK law.</p>
+
+    <p>For more information about the providers and safeguards relevant to your personal data, contact info@myword-app.com.</p>
 
     <h2>7. Security</h2>
+
+    <p>The product includes authenticated access control, row level security on application tables, private age-band reads through authorised paths, signed payment-webhook verification, server-side secrets for Stripe and other backend operations, and private storage rules for some user-uploaded support material.</p>
+
+    <p>No online service can promise perfect security.</p>
+
+    <h2>8. Automated decision-making and filtering</h2>
+
+    <p>The product uses some automated and rule-based processing, including age-band gating for positive payments, deterministic text filtering in some paths, and product analytics or setup logic.</p>
+
+    <p>We do not make solely automated decisions with legal or similarly significant effects about you in the UK GDPR sense as part of the current product. If that changes, we will update this policy.</p>
+
+    <h2>9. How long we keep personal data</h2>
+
+    <p>We do not run one automatic retention clock for every data category. Retention depends on the category, whether the account is still active, and whether a deletion or archive step has already run. Exact calendar periods appear only where the product or an authoritative operational record proves them. Otherwise we describe the retention criterion that applies.</p>
+
+    <div class="table-wrap" role="region" aria-label="Data table" tabindex="0"><table><thead><tr><th>Category</th><th>What happens today</th><th>Retention criterion / period</th></tr></thead><tbody><tr><td>Active account, profile, Challenges, progress, invitations, and related product content</td><td>Kept while your account is active. Account deletion removes substantial account-linked product data from the My Word database.</td><td>Kept as long as needed to provide the service, then removed by the deletion flow where that flow covers the data.</td></tr><tr><td>Reserved display names</td><td>After deletion, your display name can remain reserved.</td><td>Kept while needed to stop reuse and related abuse. No automatic expiry period is configured.</td></tr><tr><td>Optional Pledge and settlement financial archive</td><td>When a Challenge with Pledge or settlement history is deleted, minimised amount, status, and payment-identifier records can be kept without the Challenge title or free-text reason. Account deletion can remove the remaining owner link from those archive rows.</td><td>Kept for accounting, dispute, fraud-prevention, and legal record-keeping needs. No exact product retention period is configured.</td></tr><tr><td>Optional Support My Word contribution records in the app database</td><td>App-side Support contribution rows linked to your account are removed with account deletion. They are not copied into the minimised financial archive described above.</td><td>Kept while the account is active for the payment you made; removed from the app database by account deletion. Payment-provider copies may still remain separately.</td></tr><tr><td>Payment-event and reconciliation records</td><td>Some payment-event or audit rows can remain after deletion with the account link reduced or removed.</td><td>Kept for payment reconciliation, dispute handling, and fraud prevention. No automatic expiry job is configured.</td></tr><tr><td>Analytics, attribution, parser, and similar diagnostics</td><td>Some usage or diagnostic rows can remain after deletion with the account link reduced or removed. Extra free-text minimisation applies for 16–17 and unknown age bands in certain paths.</td><td>Kept for service improvement, reliability, attribution, and abuse detection. No automatic expiry job is configured.</td></tr><tr><td>Safety reports, evidence snapshots, blocks, and moderation operational records</td><td>Reports you file can leave with your account. A report about another person can remain with that person’s account link cleared if they delete. Privacy-minimised moderation processing and count-only operational monitoring records can also exist. Blocks stop when removed or when the relevant account is deleted.</td><td>Kept for safety, complaint handling, abuse prevention, and legal needs for as long as those purposes require.</td></tr><tr><td>Support and feedback correspondence</td><td>Feedback and support messages tied to your account can be removed with account deletion. Files such as feedback screenshots stored outside the deleted row may remain until a separate cleanup exists.</td><td>Kept while needed to answer your request and operate support.</td></tr><tr><td>Records held by providers such as Stripe, Supabase, or Resend</td><td>Account deletion in My Word does not by itself delete every provider-side copy. Backups and provider logs can temporarily retain information until they cycle out.</td><td>Kept under the provider’s own rules and any contract or legal duty that applies.</td></tr></tbody></table></div>
+
+    <h2>10. Account deletion</h2>
+
+    <p>Where available, you can delete your account from Settings → Account → Delete Account.</p>
+
+    <p>People who cannot sign in can contact info@myword-app.com and ask for help from the email address linked to the account where possible.</p>
+
+    <p>Deleting an account does not necessarily remove every related record. Reserved display names, minimised or anonymised financial archive rows, payment-provider records held by Stripe, some analytics or audit logs with a reduced user link, and safety or moderation records needed for operational or legal reasons can remain.</p>
+
+    <h2>11. Your rights</h2>
+
+    <p>Depending on the law that applies to you, you may have rights including access, correction, deletion or erasure in some circumstances, restriction, objection, data portability in some circumstances, and rights relating to certain automated decision-making.</p>
+
+    <p>Contact info@myword-app.com about these rights. We may need to verify identity before completing a request.</p>
+
+    <h2>12. Children and young people</h2>
+
+    <p>My Word accounts are for people aged 16 or over.</p>
+
     <ul>
-      <li>Row level security is enabled on application tables.</li>
-      <li>Payment creation requires a signed-in user.</li>
-      <li>The Stripe webhook rejects missing or invalid Stripe signatures.</li>
-      <li>Stripe secret keys are server secrets, not public client values.</li>
-      <li>Clients cannot mark a settlement as succeeded; the webhook writes that status.</li>
-    </ul>
-    <p>
-      This policy does not claim named certifications (for example SOC 2 or ISO 27001) that are not evidenced in the product repository.
-    </p>
+<li>People under 16 must not register.</li>
+<li>People aged 16 to 17 can use the free service and GBP0 settlement where available.</li>
+<li>Positive card payments are limited to users whose stored age band is 18+.</li>
+</ul>
 
-    <h2>8. How long information is kept</h2>
-    <p>
-      No retention period is configured in the app schema as a scheduled deletion job.
-      How long each category of information is kept:
-      <span class="needs-confirm">undecided — pending legal and accounting review; this page does not state three years or six years as a product period</span>.
-    </p>
-    <p>
-      What account deletion does in the product database is summarised in the
-      <a href="/delete-account/">Delete account</a> page.
-    </p>
+    <h2>13. Complaints</h2>
 
-    <h2>9. Account deletion</h2>
-    <p>
-      In the app: <strong>Settings → Account → Delete Account</strong>. You must confirm.
-      People who cannot sign in can email <a href="mailto:info@myword-app.com">info@myword-app.com</a>
-      from the address on the account and ask for deletion.
-      See <a href="/delete-account/">Delete your account</a> for what is removed and what can remain.
-    </p>
+    <p>If you have a privacy concern or complaint, contact info@myword-app.com first. We will acknowledge privacy complaints within 30 days of receipt. That acknowledgement confirms we have received the complaint; it is not a promise that a full substantive response will always be completed within 30 days.</p>
 
-    <h2>10. Your rights</h2>
-    <p>
-      If UK GDPR applies, you may have rights including access, correction, erasure, restriction, objection, and portability,
-      and rights in relation to automated decision-making.
-      How each right is exercised, response times, and identity checks:
-      <span class="needs-confirm">needs confirmation</span>.
-      Requests can be sent to <a href="mailto:info@myword-app.com">info@myword-app.com</a>.
-    </p>
+    <p>If you are unhappy with how we handle your personal data, you may also complain to the Information Commissioner’s Office (ICO) in the UK.</p>
 
-    <h2>11. Children</h2>
-    <p>
-      The minimum age is 18. My Word is not directed at children.
-      The sign-up form does not yet ask for age.
-      How 18+ will be enforced before store submission: <span class="needs-confirm">needs confirmation</span>.
-      Parents who believe a child has created an account can write to info@myword-app.com.
-    </p>
+    <h2>14. Changes to this policy</h2>
 
-    <h2>12. Changes</h2>
-    <p>
-      How changes to this policy will be notified:
-      <span class="needs-confirm">needs confirmation</span>.
-    </p>
+    <p>We may update this Privacy Policy from time to time. The version identifier shown in the app or on the website controls from the stated effective date.</p>
 
-    <h2>What still needs confirming before treating this as final</h2>
-    <ul class="confirm-list">
-      <li>Registered office address (and part of the UK on the certificate, if required on the site)</li>
-      <li>Effective / adoption date</li>
-      <li>ICO data protection fee / registration status</li>
-      <li>Lawful bases for each processing purpose</li>
-      <li>Retention periods (including the anonymised financial archive)</li>
-      <li>Processor contracts and international transfer safeguards</li>
-      <li>Exact contents of Stripe webhook payloads</li>
-      <li>How 18+ will be enforced</li>
-      <li>Legal review of this policy</li>
-    </ul>
+    <p>If a change materially affects how personal data is used, we will take reasonable steps to highlight it before it takes effect.</p>
   </main>
 
   <footer class="site-footer">
     <nav aria-label="Footer">
       <a href="/">Home</a>
       <a href="/privacy/">Privacy Policy</a>
-      <a href="/terms/">Terms of Use</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/company-information/">Company Information</a>
+      <a href="/support/">Support</a>
       <a href="/delete-account/">Delete account</a>
     </nav>
     <p>© MY WORD APP LTD · Company number 17476778 · United Kingdom</p>
-    <p>Registered office: <span class="needs-confirm">to confirm before publication</span></p>
   </footer>
 </body>
 </html>
